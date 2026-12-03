@@ -223,8 +223,8 @@ The hub also has `tech_debt`, `code_health`, `docs_drift`, `security`, `product_
   and proposals sit next to the night's in the same ledger.
 - `evo-hub:answering-curator-proposals` answers one proposal in its triage thread; `hub-inbox` clears what waits on the
   person, Curator proposals among it.
-- `continuous-learning` extracts learned skills at the end of each session; the figures count its backlog
-  (`learned_skills`) and the `skills_memory` lens decides which the sessions support.
+- `continuous-learning` is retired and extracts nothing new; the figure `learned_skills` is its old backlog, and
+  the `skills_memory` lens decides which the sessions support.
 - `harness-engineering` scores a cluster's harness against its rubric; when a finding is really a rubric gap (no init
   script, no seam registry), say so and use that skill.
 

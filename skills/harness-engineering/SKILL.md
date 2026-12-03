@@ -122,8 +122,8 @@ Add to `~/.claude/settings.json`:
 
 On POSIX use `session-end.sh` and `chmod +x` it once.
 
-`SessionEnd`, not `Stop`, on purpose. `continuous-learning` already owns `Stop` and already spends a
-`claude -p` there. This hook spends nothing: it parses the transcript and writes a JSON file.
+`SessionEnd`, not `Stop`, on purpose. `continuous-learning` used to own `Stop` and spend a `claude -p`
+there; it is retired now. This hook spends nothing: it parses the transcript and writes a JSON file.
 
 ## Quick reference
 
@@ -285,8 +285,8 @@ older one edits the copy in place and breaks its digest.
   finding, and it is a real one.
 - **PyYAML is a hard dependency.** `pip install pyyaml`.
 - **The registry goes stale when repos move.** `doctor` checks it, but `init --force` is the fix.
-- **Do not stack this on `Stop`.** That slot is `continuous-learning`'s and it already costs a `claude
-  -p` per session. Use `SessionEnd`.
+- **Do not stack this on `Stop`.** Use `SessionEnd`. `continuous-learning` used to hold `Stop` and cost a `claude
+  -p` per session; it is retired and no longer uses the hook.
 - **The rubric can turn into a bureaucracy.** It exists to rank gaps, not to be displayed. If you find
   yourself reporting scores instead of fixing the top three, the tool is being misused.
 - **Mechanical checks are wrong in the boring direction.** They see that `AGENTS.md` exists, not that it
@@ -298,9 +298,9 @@ older one edits the copy in place and breaks its digest.
 - **`create-exec-plan`** investigates the requested change, asks decision-bearing questions, and writes
   the complete `plans/active/<slug>.yaml` artifact. This skill owns the surrounding harness and plan
   lifecycle tooling, not interactive plan authoring.
-- **`continuous-learning`** learns *skills* and *CLI subcommands* from sessions. This learns *harness
-  artifacts*. Same transcripts, different output, different hook event. When a signal is really "this
-  shell incantation should be a subcommand," that is the other skill's job - leave it alone.
+- **`continuous-learning`** is retired and no longer learns *skills* or *CLI subcommands* from sessions. The
+  hub Curator is the learning loop, and corrections go through `evo-agents hub rule`. This learns *harness
+  artifacts*. Same transcripts, different output, different hook event.
 - **`gitnexus`** is the code graph. Use `gitnexus group impact <group> <symbol>` for blast radius across
   the cluster. This skill deliberately does not reimplement that; its job is to know that a seam exists
   and make sure something verifies it.

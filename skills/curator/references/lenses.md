@@ -84,7 +84,7 @@ probe (`proposals.md`): a task and a one-line verify that shows whether an agent
 **Read:** `skills`: per skill, `sessions`, `calls`, `typed` (as /name), the snags after a load (`bash`, `error_rate`,
 `usage_errors`, `env_errors`, `interrupts`, `corrections`) next to the baseline of every session
 (`baseline_error_rate`, `baseline_interrupt_rate`), and `run_outcomes` of the runs that loaded it; `learned_skills`,
-the backlog of continuous-learning.
+the old backlog of the retired continuous-learning.
 
 **Check:** a skill whose snags stand well above the baseline: open the sessions after its load and find what it told the
 agent that went wrong. A skill nobody loads in the window: is the window long enough?
