@@ -17,7 +17,7 @@ skills/                 10 global infrastructure skills + 7 project-scoped skill
   curator/              evidence-backed Hub curator workflows and KG operations
   create-exec-plan/     cross-repo execution plan authoring
   execute-plan/         step-by-step plan runner + plan-step subagent
-  continuous-learning/  SessionEnd/Stop pattern extraction and curation
+  continuous-learning/  retired no-op; the hub Curator is the only learning loop
   credentials-utils/    mirror of evo cred surface (ships no scripts)
   hub-inbox/            triage and clear open Hub decisions, runs, and notices
   problem-intake/       turn raw sources into Hub intake problems with evidence

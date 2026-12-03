@@ -36,7 +36,7 @@ The hook must never classify. Deciding "was that user turn a correction?" with a
 | Claude declares a feature done without ever running the app | No verification loop, or none the agent can reach | Acceptance entry in the work spec + a verify step in the map | 4, 7 | Medium |
 | A doc is read and then contradicted by the code | Doc rot | A doc-gardening fix proposal | 2, 8 | **High** |
 | A long detour ending in "actually, let me try a different approach" | Missing capability or missing constraint - genuinely ambiguous | Read it and decide; often a golden principle, sometimes a tool | varies | Low |
-| The same non-obvious shell incantation is retyped across sessions | A CLI subcommand is missing | This is `continuous-learning`'s job, not ours. Leave it alone. | - | - |
+| The same non-obvious shell incantation is retyped across sessions | A CLI subcommand is missing | Retired `continuous-learning` used to take this. Note it, do not propose. | - | - |
 | Claude re-derives the same piece of domain knowledge in different sessions | Knowledge lives in someone's head, not the repo | A design doc or product spec | 2 | Medium |
 | A permission prompt is denied, then Claude works around it | The harness is fighting the human | Usually a settings/permissions fix, not a harness artifact. Note it, do not propose. | - | Low |
 
@@ -49,7 +49,7 @@ The hook must never classify. Deciding "was that user turn a correction?" with a
 3. **Prefer enforcement over prose.** If the rule is mechanizable, propose the lint, not the paragraph. A paragraph is a score-2 answer to a problem that has a score-3 answer available.
 4. **One proposal, one gap.** Do not bundle.
 5. **Say where it goes.** Name the exact target repo and path. A proposal that does not know its destination cannot be applied.
-6. **Respect the boundary with `continuous-learning`.** That skill turns repeated *command* patterns into CLI subcommands and reusable *skills*. This skill turns *harness gaps* into harness artifacts. When a signal is really about a repeated command, let the other skill have it.
+6. **Respect the boundary with the Curator.** Repeated *command* patterns are for the hub Curator (`continuous-learning` is retired). This skill turns *harness gaps* into harness artifacts. When a signal is really about a repeated command, hand it to the Curator.
 
 ## Thresholds
 
