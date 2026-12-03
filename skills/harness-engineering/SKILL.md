@@ -310,7 +310,7 @@ older one edits the copy in place and breaks its digest.
 | File | Purpose |
 |------|---------|
 | `scripts/harness.py` | Everything: init, scan, audit, doctor, digest, garden, propose, review, apply, reject, plan, where |
-| `scripts/_transcript.py` | Session JSONL reader (shares its schema handling with `continuous-learning`) |
+| `scripts/_transcript.py` | Session JSONL reader |
 | `scripts/session-end.ps1` | SessionEnd hook, Windows. Reads stdin, calls `digest`, exits. No model. |
 | `scripts/session-end.sh` | Same, POSIX |
 | `templates/` | `harness.yaml`, `contracts.yaml`, `deployments.yaml`, `CLUSTER.md`, `AGENTS.md`, `exec-plan.yaml`, `feature_list.json`, `init.sh`/`init.ps1`, `golden-principles.md`, `invariants.md` |

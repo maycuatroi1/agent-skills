@@ -5,14 +5,14 @@ Agent skills for AI coding agents, following the [Agent Skills](https://agentski
 ## Installation
 
 The skills reach the team's machines through the
-[evo-agents hub](https://github.com/maycuatroi1/evo-agents/blob/main/docs/hub.md). Only the 9 core
-infrastructure skills (`GLOBAL_SKILLS` in `install.py`) are published at `--scope global`; the 7 domain-specific
+[evo-agents hub](https://github.com/maycuatroi1/evo-agents/blob/main/docs/hub.md). Only the 10 core
+infrastructure skills (`GLOBAL_SKILLS` in `install.py`, one of them a retired no-op) are published at `--scope global`; the 7 domain-specific
 skills (`PROJECT_SKILLS` in `install.py`) are published to their respective Hub projects (`--scope project:<slug>`)
 so unrelated harnesses stay lean:
 
 ```bash
 COMMIT=$(git rev-parse HEAD)
-# 9 global infrastructure skills
+# 9 live global infrastructure skills; GLOBAL_SKILLS also holds one retired no-op (see AGENTS.md)
 for name in create-exec-plan credentials-utils curator execute-plan \
             harness-engineering hub-inbox problem-intake stop-slop update-evo-agents; do
   evo-agents hub skills publish skills/$name --scope global \
