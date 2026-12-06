@@ -108,7 +108,10 @@ an invariant, a non-goal or a contract the plan fixes, or would need something u
    checks that cover it pass, so a later subagent can pick up from your last commit if you run out of
    context. Before any lint check or the verify, run the repo's own fixers on the files you changed, for
    Python `ruff format <files>` then `ruff check --fix <files>`, so the check reports only what needs a
-   hand fix. Wrap docstrings and comments at the repo's line length as you write them.
+   hand fix. Write comments as the repo's `AGENTS.md` says; with no rule there, a comment says only
+   why, in one line, when the code cannot, and internal code and tests get no docstrings. Never add a
+   comment that restates the code, a section banner, a history reference (PR, migration, run, date)
+   or commented-out code. Wrap what you keep at the repo's line length.
 3. Run the step's `verify` exactly as written, on your last commit. One exception: when it is `npm test -- <file>` or
    similar and the package's `test` script hardcodes a broad glob such as `tests/*.test.ts`, the
    appended path does not filter the suite. Run the underlying runner on the target instead, for

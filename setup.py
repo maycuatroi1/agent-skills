@@ -8,6 +8,7 @@ from pathlib import Path
 
 RULES = {
     'Never use em-dash': '- Never use em-dash `—`, en-dash `–`, or smart quotes `“”‘’`. Always use ASCII `-` for dashes and `"` `\'` for quotes. Applies to code, files, and chat.',
+    'says only why': '- A comment says only why, in one line, when the code cannot (an outside bug with its link, a protocol or API constraint, a security or concurrency invariant). Keep tool directives and docstrings a tool reads; a module docstring has at most 3 lines. No comments that restate the code, banners, history references or commented-out code; no docstrings on internal code or tests. Rename (`TIMEOUT_SECONDS`) instead of commenting. A repo rule or comment gate wins.',
 }
 
 MIN_EVO_VERSION = (0, 12, 2)
