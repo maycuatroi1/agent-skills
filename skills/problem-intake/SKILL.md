@@ -2,7 +2,7 @@
 name: problem-intake
 description: >-
   This skill should be used when the user asks to "find problems in this chat", "intake", "problem intake", "đọc chat tìm bài toán", "đọc email tìm vấn đề", "từ context mơ hồ tới bài toán", "what problems are hiding in these messages", or points at a Messenger group, a chat.example.com thread, an Outlook folder, a directory of documents, another harness or the hub's own chats and wants the pains in it turned into problems (P-n) with evidence. Also when the user asks to "tìm cơ hội", "opportunity", "find opportunities", "khai thác cơ hội": it then reads the same context for opportunities (O-n) across every project the member reads. On request only; reads with the member's own access and puts one evo-intake/2 result per project with `evo-agents hub intake put`.
-version: 0.2.1
+version: 0.3.0
 ---
 
 # problem-intake
@@ -331,6 +331,31 @@ questions stay in the intake. Nothing is approved by you: writers approve propos
 code order. On a 422, read the reason, fix the document (a second source, a label, a field), and put
 again; a rejected put wrote nothing.
 
+## Customer requests
+
+When the source is a Messenger thread or a mail folder and the project has plugin `product` (Product
+lines) enabled, also look for what a customer asked for. The records live in project `product-lines`.
+
+1. Read the customers with the plugin's `customers_read` tool (CLI: `evo-agents hub product customers
+   --project product-lines --json`). Match the thread or the sender to a contact by its `channels`
+   (`kind` messenger or email, `ref`: the thread id or URL, the address). Never match by a name list
+   written in this skill or by a guess from the display name; a thread that matches no contact is not a
+   customer's, so skip this section for it.
+2. Cut out the messages where the customer's contact asks for something to be built, changed or fixed
+   in a product line. A status update, thanks or small talk is not a request. Guess the product line
+   from the customer's deals (`lines` or the customer's `deals`); leave it out when two fit.
+3. For each request call `request_create` with `text` the contact's own words, verbatim, `customer`,
+   `line` when guessed, a short `title`, `source_kind` (`messenger` or `email`) and `source_ref`: the
+   thread reference and the message time. Without the tool, run `evo-agents hub product request-add
+   --project product-lines --customer <id> [--line <id>] --source-kind <kind> --source-ref <ref>
+   "<verbatim text>"`. Before it, read `requests_read` for the customer and skip a request that already
+   has an R-n with the same words.
+4. The request is created `proposed`. Never call `request_status` to accept or plan it and never link
+   it to a plan: a person accepts it on the hub. A request needs no second source, unlike a problem.
+
+Customer requests are not problems or opportunities: they do not go into the intake result. Name the
+customer and the R-n in the Report only; keep customer messages that are not requests out of it.
+
 ## Report
 
 Say what was read (sources, period, how many pieces, and for an opportunity run which projects), what was dropped and why (duplicates, no
@@ -338,3 +363,4 @@ address, `personal`), the intake code, and what the put made. List the `personal
 For an opportunity run, list per project the opportunities put, the ones that matched an existing
 O-n, the wishes held back as questions, the pieces dropped for a sink or a label, and the sources you
 could not read. Messages for others are drafts, shown to the member in the reply, never sent.
+For a customer thread, add the R-n created per customer, the ones skipped as already recorded, and the threads that matched no contact.
