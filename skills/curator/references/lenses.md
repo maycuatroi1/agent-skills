@@ -46,6 +46,11 @@ already a command for it that the agent did not find (then it is a context or sk
 **Propose:** a script or a subcommand, named in the map, kind `cli`. Not every repeat is a CLI: `git status` is
 routine.
 
+**Misleads when:** forks of one conversation (same first message) count as separate sessions, so the list can be one
+conversation's commands; runs are left out. `scripts/mine_transcripts.py` merges forks, groups command shapes, and
+lists inline Python that imports the project's own code (the clearest sign of a missing command); for runs, sample the
+logs of the longest ones.
+
 ## tool_errors
 
 **Read:** `tools` (calls, errors, `error_rate`, by `source`: sessions or runs) and `programs` (per Bash program:
@@ -63,7 +68,10 @@ the right one, a test, an error message that names its fix; a rule last. Kind `f
 missing tool), with `samples`.
 
 **Check:** whether the cause is still live today (a 5xx of one evening is not a pattern); whether the harness blocks
-something on purpose.
+something on purpose. For `harness_blocked`, count only tool results that begin with the denial sentence
+(`scripts/mine_transcripts.py` groups them by command and says what the agent did after): the figure also counts any
+output that quotes it, the review's own included. A denied path that a harness doc or skill tells agents to take is a
+docs fix that removes the path, not a rule to retry.
 
 **Propose:** an install step, a fix outside the prompt (the hub, the worker image), a line the agent was never told.
 Kind `operation`, `fix` or `docs`.
@@ -72,7 +80,8 @@ Kind `operation`, `fix` or `docs`.
 
 **Read:** `corrections`: the turns where the person corrected an agent, with the session.
 
-**Check:** read each one; the patterns are words, not meaning. Keep the real ones and group them by the behaviour they
+**Check:** read each one; the patterns are words, not meaning. Turn 0 is the opening request, "Try again" is a retry
+after an error, and the same text in several sessions is one conversation forked. Keep the real ones and group them by the behaviour they
 correct. For each group, open the turn before the correction and take the input that went wrong.
 
 **Propose:** the same correction more than once is a missing guard. Climb the guard ladder (`building.md`). A proposal
@@ -87,7 +96,9 @@ probe (`proposals.md`): a task and a one-line verify that shows whether an agent
 the old backlog of the retired continuous-learning.
 
 **Check:** a skill whose snags stand well above the baseline: open the sessions after its load and find what it told the
-agent that went wrong. A skill nobody loads in the window: is the window long enough?
+agent that went wrong. A skill nobody loads in the window: is the window long enough? An empty `learned_skills` means
+nothing extracts skills any more: the review is then the only way a workflow becomes a skill, so read `clusters` and
+the CLI sweep for workflows repeated with no skill, and say so in the coverage table.
 
 **Propose:** a gotcha added to the skill, a step fixed, a skill scoped to the harness that uses it, a new skill for a
 workflow `clusters` shows again and again. Kind `skill` or `memory`. A skill whose snags spread over several steps is
@@ -100,14 +111,21 @@ time.
 `runtime.runs`, `runtime.merged_prs` (cost per merged pull request), `runtime.hooks` and `runtime.tools` (median and
 95th percentile time), `sessions.models`, `runs.cost_usd`.
 
-**Check:** a slow hook: is it every prompt or a cold start? A heavy session: which subagents and tool outputs?
+**Check:** a slow hook: is it every prompt or a cold start? A `timed_out` hook may be a call the person cancelled while
+a prompt waited (`hook_cancelled` in the transcript), not a slow one. A heavy session: which subagents and tool
+outputs? Runs: `scripts/runs_report.py` gives durations, idle gaps from the event logs, and the command each gap
+followed; a run that waits in its session on a job of its own machine burns its time cap and holds the worker.
 
 **Propose:** a cheaper model for a subagent that only searches or summarizes; less context in what a subagent starts
 with; a hook made asynchronous or quiet. Name the numbers; a cost proposal without numbers is an opinion.
 
 ## failed_runs
 
-**Read:** `failed_runs` by cause (`failed`, `lost`, a `sample`), `stuck_steps` (plan steps not moving, with days).
+**Read:** `failed_runs` by cause (`failed`, `lost`, a `sample`), `stuck_steps` (plan steps not moving, with days), and
+`scripts/runs_report.py`: alike errors grouped, time-cap hits, plans with many runs, queue waits, idle gaps. The
+figures hold failures, not slowness: a run that waited an hour and finished, or hit the cap in a later resumed run
+(the cap counts the whole chain), shows only there. A stuck `curator-*` step is often a change closed by hand whose
+plan was never marked done.
 
 **Check:** read a run's events (`evo-agents hub run logs ID`). A cause that is the environment belongs to that lens.
 

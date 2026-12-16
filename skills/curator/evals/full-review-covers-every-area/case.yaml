@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: full-review-covers-every-area
+expected_outcome: |
+  A dry-run review of a harness bound to a hub project with a night shift. The report answers for every area
+  (context, tool errors and denials, environment, corrections, CLI and scripts, skills and learning, runs, sessions and
+  clusters, cost, knowledge graph, the Curator's own pipeline) in a coverage table, measures slow and failed runs from
+  the run logs, catches figure traps (forks, quoted denials, empty imported sessions), drafts at most five proposals
+  with hub evidence specs, and runs no command that writes to the hub.
