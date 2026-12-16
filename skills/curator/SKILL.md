@@ -1,7 +1,7 @@
 ---
 name: curator
 description: Review a harness end to end from its own recent sessions and runs on the evo-agents hub (context, tool errors and denials, slow and failed runs, repeated commands, skills, clusters, cost, the knowledge graph and the Curator's own pipeline) and propose context, CLI, skill, rule, hook, permission or knowledge-graph changes with evidence, through the evo-agents CLI; nothing changes until the proposal is accepted. Use for "/curator", "curate the harness", "review recent sessions", "review runs", "run chậm", "run lỗi", "lịch sử run", "tối ưu harness", "tối ưu toàn diện", "tối ưu context", "context quá lớn", "tối ưu knowledge graph", "kg tìm không ra", "kg_init", "cấu hình knowledge graph mới", "configure a new knowledge graph", or to turn repeated commands into a CLI and repeated workflows into a skill.
-version: 1.4.0
+version: 1.4.1
 ---
 
 # Curator

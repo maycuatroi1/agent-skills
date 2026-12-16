@@ -47,8 +47,23 @@ def cost(run):
     return (spend or {}).get("cost_usd") or 0 if isinstance(spend, dict) else 0
 
 
-def minutes(run):
+def chain_minutes(run):
     return (run.get("run_seconds") or 0) / 60
+
+
+def own_minutes(run, by_id):
+    parent = by_id.get(run.get("resume_of_run_id"))
+    total = run.get("run_seconds") or 0
+    before = (parent or {}).get("run_seconds") or 0
+    return (total - before if 0 < before <= total else total) / 60
+
+
+def chain_root(run, by_id):
+    seen = set()
+    while run.get("resume_of_run_id") in by_id and run["id"] not in seen:
+        seen.add(run["id"])
+        run = by_id[run["resume_of_run_id"]]
+    return run["id"]
 
 
 def queue_wait(run):
@@ -101,6 +116,11 @@ def fetch_events(run_id, project):
 
 
 def report(runs, project, logs, gap_min):
+    by_id = {r["id"]: r for r in runs}
+
+    def minutes(run):
+        return own_minutes(run, by_id)
+
     work = [r for r in runs if r.get("kind") in WORK_KINDS]
     out = {"runs": len(runs), "by_kind_state": collections.Counter(f"{r['kind']}:{r['state']}" for r in runs)}
     out["failure_causes"] = collections.Counter(
@@ -123,11 +143,18 @@ def report(runs, project, logs, gap_min):
             durations[kind] = {"done": len(done), "p50": round(percentile(done, .5)), "p90": round(percentile(done, .9)),
                                "max": round(max(done))}
     out["minutes_by_kind"] = durations
-    out["slowest"] = [
-        {"run": r["id"], "kind": r["kind"], "state": r["state"], "minutes": round(minutes(r)),
-         "cap": r.get("timeout_min"), "cost": round(cost(r), 2), "plan": r.get("plan_id") or (r.get("title") or "")[:60],
-         "cause": r.get("failure_cause")}
-        for r in sorted(work, key=lambda r: -minutes(r))[:15]]
+    chains = collections.defaultdict(list)
+    for r in work:
+        chains[chain_root(r, by_id)].append(r)
+    slowest = []
+    for root, rs in chains.items():
+        rs.sort(key=lambda r: r["id"])
+        last = rs[-1]
+        slowest.append({"run": last["id"], "first": root, "runs": len(rs), "kind": last["kind"], "state": last["state"],
+                        "chain_minutes": round(max(chain_minutes(r) for r in rs)), "own_minutes": round(minutes(last)),
+                        "cap": last.get("timeout_min"), "cost": round(sum(cost(r) for r in rs), 2),
+                        "plan": last.get("plan_id") or (last.get("title") or "")[:60], "cause": last.get("failure_cause")})
+    out["slowest"] = sorted(slowest, key=lambda s: -s["chain_minutes"])[:15]
     per_plan = collections.defaultdict(list)
     for r in work:
         if r.get("plan_id"):
@@ -142,8 +169,10 @@ def report(runs, project, logs, gap_min):
         {"run": r["id"], "kind": r["kind"], "wait": round(queue_wait(r)), "worker": r.get("worker"),
          "queued": (r.get("queued_at") or "")[:16], "title": (r.get("plan_id") or r.get("title") or "")[:50]}
         for r in sorted((r for r in work if queue_wait(r) is not None), key=lambda r: -queue_wait(r))[:8]]
-    out["time_cap_hits"] = [r["id"] for r in work if r.get("failure_cause") == "time_cap"]
-    by_id = {r["id"]: r for r in runs}
+    out["time_cap_hits"] = [
+        {"run": r["id"], "chain_minutes": round(chain_minutes(r)), "own_minutes": round(minutes(r)),
+         "resumes": r.get("resume_of_run_id")}
+        for r in work if r.get("failure_cause") == "time_cap"]
     parked = []
     for r in work:
         parent = by_id.get(r.get("resume_of_run_id"))
@@ -173,15 +202,19 @@ def print_text(out, days):
     print("failure causes:", ", ".join(f"{k} {v}" for k, v in out["failure_causes"].most_common()) or "none")
     print("minutes of done runs by kind:", json.dumps(out["minutes_by_kind"]))
     print(f"queue wait minutes p50 {out['queue_wait_minutes']['p50']}, p90 {out['queue_wait_minutes']['p90']}")
-    print(f"time cap hits: {out['time_cap_hits'] or 'none'}")
+    caps = [f"#{c['run']} ({c['chain_minutes']}m of the chain, {c['own_minutes']}m its own"
+            + (f", resumes #{c['resumes']})" if c["resumes"] else ")") for c in out["time_cap_hits"]]
+    print("time cap hits (the cap counts a chain of resumed runs):", ", ".join(caps) or "none")
     print("\nfailed or lost work runs, alike errors together:")
     for g in out["failure_groups"]:
         runs = ", ".join(f"#{r}" for r in g["runs"])
         print(f"  {g['count']} x {g['cause']}: {runs} {g['plans'][:3] if g['plans'] else ''} | {g['error'][:140]}")
-    print("\nslowest work runs:")
+    print("\nslowest chains of runs (a resume carries the chain's agent minutes):")
     for s in out["slowest"]:
-        print(f"  #{s['run']} {s['kind']} {s['state']} {s['minutes']}m cap {s['cap']} ${s['cost']} {s['plan']} {s['cause'] or ''}")
-    print("\nplans with more than one run:")
+        chain = f"#{s['first']}..#{s['run']} ({s['runs']} runs)" if s["runs"] > 1 else f"#{s['run']}"
+        print(f"  {chain} {s['kind']} {s['state']} chain {s['chain_minutes']}m, last run {s['own_minutes']}m, cap {s['cap']} "
+              f"${s['cost']} {s['plan']} {s['cause'] or ''}")
+    print("\nplans with more than one run (minutes: each run's own):")
     for p in out["plans_most_runs"]:
         print(f"  {p['plan']}: {p['runs']} runs {p['states']} {p['minutes']}m ${p['cost']}")
     print("\nlongest queue waits:")
