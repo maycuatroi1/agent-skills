@@ -55,6 +55,21 @@ class IdleGapsTest(unittest.TestCase):
         self.assertIn("tail -f", gaps[0]["after"])
 
 
+class ChainMinutesTest(unittest.TestCase):
+    def test_own_minutes_subtract_the_resumed_run(self):
+        by_id = {1: {"id": 1, "run_seconds": 11760}, 2: {"id": 2, "run_seconds": 14400, "resume_of_run_id": 1}}
+        self.assertEqual(runs.own_minutes(by_id[2], by_id), 44.0)
+        self.assertEqual(runs.own_minutes(by_id[1], by_id), 196.0)
+
+    def test_unknown_parent_keeps_the_whole_figure(self):
+        run = {"id": 3, "run_seconds": 600, "resume_of_run_id": 99}
+        self.assertEqual(runs.own_minutes(run, {3: run}), 10.0)
+
+    def test_chain_root_walks_to_the_first_run(self):
+        by_id = {1: {"id": 1}, 2: {"id": 2, "resume_of_run_id": 1}, 3: {"id": 3, "resume_of_run_id": 2}}
+        self.assertEqual(runs.chain_root(by_id[3], by_id), 1)
+
+
 class SlugTest(unittest.TestCase):
     def test_slug_matches_claude_projects_dir(self):
         self.assertEqual(mine.slug("/Users/a/github/my.harness"), "-Users-a-github-my-harness")
