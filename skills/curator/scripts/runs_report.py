@@ -109,6 +109,13 @@ def report(runs, project, logs, gap_min):
         {"run": r["id"], "kind": r["kind"], "plan": r.get("plan_id"), "cause": r.get("failure_cause"),
          "minutes": round(minutes(r)), "error": (r.get("error") or "")[:160]}
         for r in sorted(work, key=lambda r: r["id"]) if r.get("state") in ("failed", "lost")]
+    alike = collections.defaultdict(list)
+    for f in out["failures"]:
+        alike[(f["cause"], re.sub(r"\d+", "N", f["error"][:90]))].append(f)
+    out["failure_groups"] = [
+        {"count": len(fs), "cause": cause, "runs": [f["run"] for f in fs],
+         "plans": sorted({f["plan"] for f in fs if f["plan"]}), "error": fs[0]["error"]}
+        for (cause, _), fs in sorted(alike.items(), key=lambda kv: -len(kv[1]))]
     durations = {}
     for kind in sorted({r["kind"] for r in work}):
         done = [minutes(r) for r in work if r["kind"] == kind and r.get("state") == "done"]
@@ -168,13 +175,9 @@ def print_text(out, days):
     print(f"queue wait minutes p50 {out['queue_wait_minutes']['p50']}, p90 {out['queue_wait_minutes']['p90']}")
     print(f"time cap hits: {out['time_cap_hits'] or 'none'}")
     print("\nfailed or lost work runs, alike errors together:")
-    alike = collections.defaultdict(list)
-    for f in out["failures"]:
-        alike[(f["cause"], re.sub(r"\d+", "N", f["error"][:90]))].append(f)
-    for (cause, _), fs in sorted(alike.items(), key=lambda kv: -len(kv[1])):
-        runs = ", ".join(f"#{f['run']}" for f in fs[:8]) + (f" +{len(fs) - 8}" if len(fs) > 8 else "")
-        plans = sorted({f["plan"] for f in fs if f["plan"]})
-        print(f"  {len(fs)} x {cause}: {runs} {plans[:3] if plans else ''} | {fs[0]['error'][:140]}")
+    for g in out["failure_groups"]:
+        runs = ", ".join(f"#{r}" for r in g["runs"])
+        print(f"  {g['count']} x {g['cause']}: {runs} {g['plans'][:3] if g['plans'] else ''} | {g['error'][:140]}")
     print("\nslowest work runs:")
     for s in out["slowest"]:
         print(f"  #{s['run']} {s['kind']} {s['state']} {s['minutes']}m cap {s['cap']} ${s['cost']} {s['plan']} {s['cause'] or ''}")

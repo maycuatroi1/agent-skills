@@ -158,7 +158,8 @@ summary, draft plan) in a file and show them instead of running `finding`, `prop
 ### 7. Present and decide
 
 Show the coverage table first, then the proposals as a table: id, tier, what changes, in which file, the evidence,
-the expected effect, and how to undo it. Ask which to accept; with AskUserQuestion, one multi-select question. Record each answer on the hub (an
+the expected effect, and how to undo it. For runs, give the numbers `references/sweep.md` lists under "Reporting the
+runs", copied from the scripts' grouped lines with their run ids, not counted again by hand. Ask which to accept; with AskUserQuestion, one multi-select question. Record each answer on the hub (an
 admin of the project):
 
 ```bash
