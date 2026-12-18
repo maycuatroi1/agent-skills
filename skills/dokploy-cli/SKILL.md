@@ -178,13 +178,14 @@ For an endpoint the official CLI lacks, for a raw call, or for waiting on a depl
 ```bash
 evo dokploy api GET project.all --fields 0.name
 evo dokploy api GET compose.one composeId=<id> --fields name,composeStatus
-evo dokploy api POST compose.redeploy composeId=<id>
-evo dokploy api POST application.update --body-file body.json
+evo dokploy api POST compose.redeploy composeId=<id> --yes
+evo dokploy api POST application.update --body-file body.json --yes
 evo dokploy deploy --compose <composeId> --wait     # or --app <applicationId>; exits 1 on error or timeout
 ```
 
+- `POST` calls require `--yes`; without it, `evo dokploy api` prints the field names and exits 2 without sending.
 - Stdout gets the HTTP status, the path of a 0600 file under `~/.evo/dokploy/` holding the full body, and the `--fields` you asked for, redacted. Without `--fields` it prints the shape of the body, never the values.
-- Keys come from `evo cred`: `dokploy_url` and `dokploy_api_key`; `--instance fu` reads `dokploy_fu_url` and `dokploy_fu_api_key`.
+- Keys come from env vars (`DOKPLOY_URL`/`DOKPLOY_API_KEY`, or `DOKPLOY_<INSTANCE>_*` / `<INSTANCE>_DOKPLOY_*` in hub runs), else `evo cred`: `dokploy_url` and `dokploy_api_key` by default, or `dokploy_<instance>_*` / `<instance>.dokploy.*` with `--instance` (`--url-key`/`--key-key` override both).
 - `--fields` takes dotted paths with list indexes and `*`, e.g. `0.name` or `mounts.*.mountPath`.
 
 ### Output JSON for scripting
@@ -196,7 +197,7 @@ dokploy project all --json | jq '.[] | {name, projectId, environments: [.environ
 ## Gotchas
 
 - **URL without `/api`**: `DOKPLOY_URL` must be the panel root (e.g. `https://dokploy.omelet.tech`). The CLI appends `/api` itself. The LMS CLI's internal `get_dokploy_credentials()` adds `/api` automatically for backward compat.
-- **API path is `/api/trpc/...` under the hood**: don't try to call endpoints with raw `curl` against `/api/<endpoint>` like the legacy LMS code does — that path still works (it's the older REST surface) but the official CLI uses the tRPC surface. Use the CLI; for endpoints the CLI lacks, use `evo dokploy api`, not curl.
+- **API path is `/api/trpc/...` under the hood**: don't try to call endpoints with raw `curl` against `/api/<endpoint>` like the legacy LMS code does - that path still works (it's the older REST surface) but the official CLI uses the tRPC surface. Use the CLI; for endpoints the CLI lacks, use `evo dokploy api`, not curl.
 - **`compose.update` silently ignores `serverId`**: must be set on `compose.create`. The LMS `clone-environment` workflow handles this.
 - **No "set single env var" command**: see pattern above.
 - **`dokploy auth` writes inside the npm package**: avoid — use env vars from `~/.omelet.json` instead so the auth survives `npm i -g @dokploy/cli` upgrades.
