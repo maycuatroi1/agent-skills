@@ -1,7 +1,7 @@
 ---
 name: dokploy-cli
 description: Manage Dokploy apps, compose, databases, domains, env vars and deploys with the official `@dokploy/cli`, installer included. Use for "dokploy cli", "install dokploy cli", "list dokploy services", "deploy dokploy app", "set dokploy env", "create dokploy domain". LMS workflows stay in `./lms dokploy`.
-version: 0.1.1
+version: 0.2.0
 ---
 
 # dokploy-cli
@@ -171,21 +171,22 @@ dokploy compose update --composeId "$ID" --env "$NEW_ENV"
 
 For LMS deploy branches, `./lms dokploy sync-env-vars` is preferred — it commits the change to the git repo so the env file remains the source of truth.
 
-### Trigger a deploy and tail status
+### Raw calls and deploy waits: `evo dokploy`
+
+For an endpoint the official CLI lacks, for a raw call, or for waiting on a deploy, use `evo dokploy` (evo-cli). Never curl the API with the key: the key lands in the shell history and the transcript, and a raw body prints env blocks and passwords.
 
 ```bash
-ID=<composeId>
-dokploy compose deploy --composeId "$ID"
-
-# Poll status
-while :; do
-  S=$(dokploy compose one --composeId "$ID" --json | jq -r '.composeStatus')
-  echo "$(date +%T) status=$S"
-  [ "$S" = "done" ] && break
-  [ "$S" = "error" ] && { echo "DEPLOY FAILED"; exit 1; }
-  sleep 15
-done
+evo dokploy api GET project.all --fields 0.name
+evo dokploy api GET compose.one composeId=<id> --fields name,composeStatus
+evo dokploy api POST compose.redeploy composeId=<id> --yes
+evo dokploy api POST application.update --body-file body.json --yes
+evo dokploy deploy --compose <composeId> --wait     # or --app <applicationId>; exits 1 on error or timeout
 ```
+
+- `POST` calls require `--yes`; without it, `evo dokploy api` prints the field names and exits 2 without sending.
+- Stdout gets the HTTP status, the path of a 0600 file under `~/.evo/dokploy/` holding the full body, and the `--fields` you asked for, redacted. Without `--fields` it prints the shape of the body, never the values.
+- Keys come from env vars (`DOKPLOY_URL`/`DOKPLOY_API_KEY`, or `DOKPLOY_<INSTANCE>_*` / `<INSTANCE>_DOKPLOY_*` in hub runs), else `evo cred`: `dokploy_url` and `dokploy_api_key` by default, or `dokploy_<instance>_*` / `<instance>.dokploy.*` with `--instance` (`--url-key`/`--key-key` override both).
+- `--fields` takes dotted paths with list indexes and `*`, e.g. `0.name` or `mounts.*.mountPath`.
 
 ### Output JSON for scripting
 
@@ -196,7 +197,7 @@ dokploy project all --json | jq '.[] | {name, projectId, environments: [.environ
 ## Gotchas
 
 - **URL without `/api`**: `DOKPLOY_URL` must be the panel root (e.g. `https://dokploy.omelet.tech`). The CLI appends `/api` itself. The LMS CLI's internal `get_dokploy_credentials()` adds `/api` automatically for backward compat.
-- **API path is `/api/trpc/...` under the hood**: don't try to call endpoints with raw `curl` against `/api/<endpoint>` like the legacy LMS code does — that path still works (it's the older REST surface) but the official CLI uses the tRPC surface. Use the CLI; only fall back to curl for endpoints the CLI lacks.
+- **API path is `/api/trpc/...` under the hood**: don't try to call endpoints with raw `curl` against `/api/<endpoint>` like the legacy LMS code does - that path still works (it's the older REST surface) but the official CLI uses the tRPC surface. Use the CLI; for endpoints the CLI lacks, use `evo dokploy api`, not curl.
 - **`compose.update` silently ignores `serverId`**: must be set on `compose.create`. The LMS `clone-environment` workflow handles this.
 - **No "set single env var" command**: see pattern above.
 - **`dokploy auth` writes inside the npm package**: avoid — use env vars from `~/.omelet.json` instead so the auth survives `npm i -g @dokploy/cli` upgrades.
