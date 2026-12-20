@@ -107,6 +107,12 @@ GROUP_CASES = {
     "Kết bài theo khuôn": (
         ["mình muốn được cãi lại", "Nếu bạn đọc tới đây, cảm ơn bạn. Thật.", "Rồi mình tắt máy, đi pha trà."],
         ["Cảm ơn thầy Sơn đã dẫn đường cho đám nhỏ."]),
+    "Calque gãy cho hệ thống quá tải": (
+        ["trên chính server đó khi còn 16 vCPU / 32 GB thì gãy: 866 request/giây",
+         "Thứ tự sẽ gãy khi tăng người dùng", "Dùng telemetry để báo trước khi gãy",
+         "Điểm gãy đầu tiên cho sức chứa thật"],
+        ["Đường latency gãy ở 64 KB.", "Cành cây gãy sau bão.",
+         "Server không chịu nổi ở 866 request/giây."]),
     "Heading và title": (
         ["## Tầng 0, hiện trạng: một hoá đơn bằng giờ người",
          "x^x = 49 trong bài Medium 1.4K clap"],

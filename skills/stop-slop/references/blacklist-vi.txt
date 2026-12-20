@@ -128,6 +128,13 @@ cú ngắt
 nổ giữa chừng
 train (khỏi |bị )?đổ($| [^g])
 
+# --- Calque gãy cho hệ thống quá tải (bắt 20/12/2026) ---
+# "gãy" dịch sát "breaks / breaking point". Tác giả: "tiếng việt có ai dùng cái từ này
+# đâu". Nói quá tải, không chịu nổi, lỗi hàng loạt, ngưỡng quá tải. Đường đồ thị
+# gãy khúc vẫn đúng nghĩa, nên không bắt "gãy" đứng một mình.
+(thì|sẽ|đã|bắt đầu|trước khi|khi) gãy
+điểm gãy
+
 # --- Số kỹ thuật viết bằng chữ ---
 # Số là thông số (số tầng, số token, số entry) thì viết bằng chữ số, để nó
 # khớp với chỗ khác trong bài. Số kể chuyện (năm trăm bước, ba trăm file)

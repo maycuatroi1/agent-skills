@@ -39,6 +39,7 @@ al. 2025). Pairs of before and after carry more signal than another page of rule
 | Messenger to students, 2026-10-12 | "hệ thống AI hỗ trợ triage" ở mục tiêu, không RQ nào, phép đo nào nói tới AI. Bỏ hoặc đo | ... không RQ nào, phép đo nào nói tới AI. Tự nhiên nó mọc ra ở đây | Keep the jab when cutting |
 | Messenger to students, 2026-10-12 | Bọn em tự viết rule rồi tự dựng đáp án thì hội đồng hỏi 1 câu là xong | Hay bọn em tự viết rule rồi tự dựng đáp án rồi tự claim là cách làm của tôi VIP pro hơn | Mimic the target's voice instead of predicting consequences |
 | Messenger to students, 2026-10-12 | Sửa thẳng lên bản online để thầy track change, xong báo thầy | Bọn m sửa lên bản online nhé. Thầy sẽ check change để review chứ không đọc lại full cho bọn m kiểu mỗi tuần 1 file mới tinh nữa. OK ? | Give the reason; end with a tag question |
+| Report, 2026-12-20 | trên server 16 vCPU / 32 GB thì gãy: 866 request/giây; Thứ tự sẽ gãy khi tăng người dùng; Điểm gãy đầu tiên | "sao lại dùng từ này nhỉ, tiếng việt có ai dùng cái từ này đâu" | Calque of "breaks" for a system under load (the agent then used "quá tải", "không chịu nổi"); "gãy" was also listed as a fix in the calque table |
 
 ## What the pairs have in common
 

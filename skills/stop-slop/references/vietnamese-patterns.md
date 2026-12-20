@@ -61,8 +61,9 @@ Dịch sát cụm tiếng Anh sang Việt nghe gượng. Bảng này mở rộng
 | Calque (tranh) | Goc Anh | Tu nhien |
 |---|---|---|
 | "đóng đinh một dữ kiện" | nail down a data point | "chốt một con số / fact" |
-| "tự sai" | discredits itself | "sai / gãy" |
-| "hỏng đúng chỗ" | breaks down at | "không khớp / sai / gãy" |
+| "tự sai" | discredits itself | "sai" |
+| "hỏng đúng chỗ" | breaks down at | "không khớp / sai" |
+| "gãy", "điểm gãy" (server, hệ thống dưới tải) | breaks, breaking point | "quá tải", "không chịu nổi", "lỗi hàng loạt", "ngưỡng quá tải" |
 | "tự củng cố" | self-reinforcing | "cứ lăn đi lại chắc thêm" |
 | "vế kế toán" | the accounting leg/angle | "phần kế toán" |
 | "thiết chế đòi hỏi" | institution demands | "việc cơ quan được lập ra để làm" |
