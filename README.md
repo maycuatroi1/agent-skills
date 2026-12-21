@@ -5,16 +5,16 @@ Agent skills for AI coding agents, following the [Agent Skills](https://agentski
 ## Installation
 
 The skills reach the team's machines through the
-[evo-agents hub](https://github.com/maycuatroi1/evo-agents/blob/main/docs/hub.md). Only the 10 core
-infrastructure skills (`GLOBAL_SKILLS` in `install.py`, one of them a retired no-op) are published at `--scope global`; the 7 domain-specific
+[evo-agents hub](https://github.com/maycuatroi1/evo-agents/blob/main/docs/hub.md). Only the 11 global
+skills (`GLOBAL_SKILLS` in `install.py`, one of them a retired no-op) are published at `--scope global`; the 7 domain-specific
 skills (`PROJECT_SKILLS` in `install.py`) are published to their respective Hub projects (`--scope project:<slug>`)
 so unrelated harnesses stay lean:
 
 ```bash
 COMMIT=$(git rev-parse HEAD)
-# 9 live global infrastructure skills; GLOBAL_SKILLS also holds one retired no-op (see AGENTS.md)
+# 10 live global skills; GLOBAL_SKILLS also holds one retired no-op (see AGENTS.md)
 for name in create-exec-plan credentials-utils curator execute-plan \
-            harness-engineering hub-inbox problem-intake stop-slop update-evo-agents; do
+            harness-engineering hub-inbox problem-intake stop-slop update-evo-agents visual-mindmap; do
   evo-agents hub skills publish skills/$name --scope global \
     --source-repo agent-skills --source-commit "$COMMIT"
 done
@@ -99,6 +99,7 @@ python3 setup.py
 | `curator` | Review a harness from its own recent sessions and turn what they show into proposals with evidence. `scripts/curator.py` reads the Claude Code and Codex transcripts on the machine and counts, without any model, tool errors and their causes, repeated commands and inline scripts, corrections, skills used, and what filled the context; it measures what every session loads before anyone types (instruction files, skill listing, MCP instructions) and flags status written into maps, duplicated rules, unused skills and noisy commands. The agent opens the evidence, proposes context, CLI, skill, rule, hook or permission changes, and records what the person decides; a later review measures the outcome. State stays outside the repo, secrets redacted |
 | `update-evo-agents` | Bring evo-agents on this machine up to the tag `nightly`: checks the CLI, the `evo-hub` and `evo-kg` plugins, the worker daemon and the skills, then an `evo-agents-updater` subagent upgrades what is behind. It leaves the CLI alone while this machine's worker is locked on the hub, reports a daemon that updates itself instead of restarting it, and reports each harness whose CI is locked at `evo-ak==X` (harness CI follows nightly; no pull request). `scripts/check.py --notice` in a SessionStart hook says when something is behind |
 | `problem-intake` | On request, turn vague context (Messenger and chat.fpt.com through the member's signed-in browser, Outlook, a directory with PDF/DOCX/XLSX attachments, another harness, hub chats) into candidate problems with quoted evidence, promises checked against the knowledge graph, and questions for the people who can answer. Cheap rules before the model, `personal` pieces stay on the machine, results go to the hub with `evo-agents hub intake put`; it never sends a message to anyone |
+| `visual-mindmap` | Build a self-contained interactive visual mindmap HTML artifact (`1920x1080` stage) with real company/product logos, cohesive custom flat illustrations packed as compact WebP data URIs (`scripts/pack_assets.py`), organic SVG branches, click-to-inspect source cards, smooth pan/zoom, and a camera-guided Story Tour mode verified in light and dark themes (`scripts/verify_mindmap.py`) |
 
 ## Requirements
 
@@ -118,6 +119,7 @@ python3 setup.py
 - `evo-agents` >= 0.42.0, signed in, with the writer role on the project - for `problem-intake` (`evo-agents hub intake`)
 - macOS + Homebrew (`dvisvgm`, `mupdf-tools`, `ffmpeg`, `texlive`, `font-inter`) + [`uv`](https://github.com/astral-sh/uv) + Python 3.12 - for `manim-explainer-video` (`scripts/setup.sh` installs all of it, idempotent)
 - [`uv`](https://github.com/astral-sh/uv) + a Vbee app (`vbee.app_id`, `vbee.token`) and/or `openai_api_key` in the omelet store - for `speak`. `uv` resolves `evo_cli` from the server's PEP 723 metadata, so nothing is installed globally. `ffmpeg` (or any of `mpv`/`vlc`/`afplay`) for playback
+- `python3` + `Pillow` (and optional `playwright` + Chrome/Chromium for screenshot QA) - for `visual-mindmap`
 
 ## MCP servers
 

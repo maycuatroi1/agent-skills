@@ -28,6 +28,7 @@ GLOBAL_SKILLS = frozenset({
     'problem-intake',
     'stop-slop',
     'update-evo-agents',
+    'visual-mindmap',
 })
 
 PROJECT_SKILLS = {
