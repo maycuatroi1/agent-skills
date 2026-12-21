@@ -11,8 +11,8 @@ Shared skills and companion MCP servers loaded across Claude Code, Codex, OpenCo
 ## Layout
 
 ```
-skills/                 10 global infrastructure skills + 7 project-scoped skills (+ retired gitnexus tombstone)
-  # Global infrastructure skills (--scope global):
+skills/                 11 global skills + 7 project-scoped skills (+ retired gitnexus tombstone)
+  # Global skills (--scope global):
   harness-engineering/  cluster manifest, contracts, deployments, audit, doctor, garden
   curator/              evidence-backed Hub curator workflows and KG operations
   create-exec-plan/     cross-repo execution plan authoring
@@ -23,6 +23,7 @@ skills/                 10 global infrastructure skills + 7 project-scoped skill
   problem-intake/       turn raw sources into Hub intake problems with evidence
   stop-slop/            prose anti-slop rules and Vietnamese ERE blacklist
   update-evo-agents/    workstation updater for evo-agents nightly
+  visual-mindmap/       interactive visual mindmap HTML artifact with real logos, custom art, and Story Tour
   # Project-scoped domain skills (--scope project:<slug>, never global):
   life-cli/             mirror of red-life CLI surface (project:red-life)
   add-tasks/            context-enriched todo creation over life CLI (project:red-life)
@@ -41,7 +42,7 @@ docs/                   methodology references (harness-engineering-methodology.
 
 This repo participates in cross-repo contracts verified by sibling harnesses (`~/github/red-life-harness/checks/run_all.py` and `~/github/evo-agents-harness/contracts.yaml`):
 
-- **Producer (`skills-distribution`)**: Global runtimes (`~/.claude/skills` and `~/.gemini/config/plugins/agent-skills/skills`) carry only the 10 global infrastructure skills (`GLOBAL_SKILLS` in `install.py`), while the 7 domain skills are published to their respective Hub projects (`--scope project:<slug>`) so unrelated harnesses do not load them. After merging a change to `skills/`, publish global skills with `--scope global`, project skills with `--scope project:<slug>`, and run `evo-agents hub skills sync` (plus `python3 install.py` for non-Hub runtimes like OpenCode).
+- **Producer (`skills-distribution`)**: Global runtimes (`~/.claude/skills` and `~/.gemini/config/plugins/agent-skills/skills`) carry only the 11 global skills (`GLOBAL_SKILLS` in `install.py`), while the 7 domain skills are published to their respective Hub projects (`--scope project:<slug>`) so unrelated harnesses do not load them. After merging a change to `skills/`, publish global skills with `--scope global`, project skills with `--scope project:<slug>`, and run `evo-agents hub skills sync` (plus `python3 install.py` for non-Hub runtimes like OpenCode).
 - **Producer (`harness-manifest-schema`)**: `skills/harness-engineering/scripts/harness.py` writes `harness.yaml` and `~/.claude/harness/registry.json`, consumed by `evo-cli`.
 - **Consumer (`life-cli-surface`, `omelet-credentials`, `tts-engine-api`, `hub-cli-v1`)**: Skills mirror external CLI surfaces (`life`, `evo cred`, `evo-agents hub`) and `mcp/tts/server.py` imports `evo_cli.tts`. Update owners before updating mirrors here.
 
