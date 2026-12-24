@@ -1,7 +1,7 @@
 ---
 name: life-cli
 description: Manage personal data with the red-life `life` CLI. Use for "life cli", "install life", "todo/công việc", "lịch/calendar", "kế hoạch/plan", "nhật ký/journal", "people/mối quan hệ", "places/địa điểm", "notes", "health/cân nặng", "daily overview", "gmail/mail", "facebook messages", "zalo", "tin nhắn zalo", "tiktok", "teach/lịch dạy".
-version: 0.2.2
+version: 0.2.3
 ---
 
 # life-cli
@@ -23,7 +23,7 @@ Manage red-life centrally on https://agents.omelet.tech/p/red-life. Use the Hub 
 | `places` | Places / locations management |
 | `notes` | Notes / knowledge base |
 | `drive` | Google Drive (artifact uploads) |
-| `fb` | Facebook / Messenger (via Playwright) |
+| `fb` | Facebook / Messenger reader & bulk sync (via Chrome CDP on existing session, Playwright fallback) |
 | `tiktok` | TikTok channel management (via Playwright + yt-dlp) |
 | `teach` | Teaching schedule, todos & calendar sync |
 | `zalo` | Zalo Desktop reader (via macOS Accessibility API, full local history) |
@@ -86,8 +86,8 @@ life cal auth
 ## Gotchas
 
 - `life todo list` shows pending only; add `--all` to include done/cancelled.
-- `life fb *` and `life tiktok *` need Playwright Chromium (`npx playwright install chromium`, looked up under `~/.cache/ms-playwright`). They use persistent profiles at `~/.claude/playwright-profiles/facebook` and `~/.claude/playwright-profiles/tiktok`. Close any Playwright MCP browser first, they share the profile.
-- `life tiktok *` also needs `yt-dlp` on `PATH`.
+- `life fb *` attaches automatically to a running Google Chrome via CDP (`chrome://inspect/#remote-debugging` using `DevToolsActivePort`, or `--cdp http://127.0.0.1:9222` / `life fb login`), with Playwright persistent profile (`~/.claude/playwright-profiles/facebook`) as fallback. Supports `status`, `chats`, `search`, `read --since`, and bulk incremental `sync` (watermarks cached in `~/.cache/red-life/fb-sync/`).
+- `life tiktok *` needs Playwright Chromium (`npx playwright install chromium`, looked up under `~/.cache/ms-playwright`) using `~/.claude/playwright-profiles/tiktok`, plus `yt-dlp` on `PATH`. Close any Playwright MCP browser sharing that profile first.
 - `life zalo *` reads Zalo Desktop (`Zalo.app`) via the macOS Accessibility API (`status`, `chats`, `search`, `open`, `read`); requires macOS Accessibility trust for your terminal/host app and compiles a cached helper into `~/.cache/red-life/` on first run.
 - `life places *` no longer needs Playwright.
 - `life mail send` reads the body from stdin when neither `--body` nor `--body-file` is given.
