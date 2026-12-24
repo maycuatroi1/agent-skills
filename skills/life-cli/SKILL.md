@@ -1,14 +1,14 @@
 ---
 name: life-cli
-description: Manage personal data with the red-life `life` CLI. Use for "life cli", "install life", "todo/công việc", "lịch/calendar", "kế hoạch/plan", "nhật ký/journal", "people/mối quan hệ", "places/địa điểm", "notes", "health/cân nặng", "daily overview", "gmail/mail", "facebook messages", "tiktok", "teach/lịch dạy".
-version: 0.2.1
+description: Manage personal data with the red-life `life` CLI. Use for "life cli", "install life", "todo/công việc", "lịch/calendar", "kế hoạch/plan", "nhật ký/journal", "people/mối quan hệ", "places/địa điểm", "notes", "health/cân nặng", "daily overview", "gmail/mail", "facebook messages", "zalo", "tin nhắn zalo", "tiktok", "teach/lịch dạy".
+version: 0.2.2
 ---
 
 # life-cli
 
 Manage red-life centrally on https://agents.omelet.tech/p/red-life. Use the Hub UI and its life-cockpit / winwin tools first. The standalone web deployment is retired; do not deploy it or direct the user to it.
 
-`life` remains the backend/CLI utility backed by Firestore (the operational data store). Use it when a required operation is not exposed on Hub; this does not require a standalone web app. 14 command groups: todo, plan, journal, health, cal, mail, day, people, places, notes, drive, fb, tiktok, teach.
+`life` remains the backend/CLI utility backed by Firestore (the operational data store). Use it when a required operation is not exposed on Hub; this does not require a standalone web app. 15 command groups: todo, plan, journal, health, cal, mail, day, people, places, notes, drive, fb, tiktok, teach, zalo.
 
 | Group | Purpose |
 | --- | --- |
@@ -26,13 +26,14 @@ Manage red-life centrally on https://agents.omelet.tech/p/red-life. Use the Hub 
 | `fb` | Facebook / Messenger (via Playwright) |
 | `tiktok` | TikTok channel management (via Playwright + yt-dlp) |
 | `teach` | Teaching schedule, todos & calendar sync |
+| `zalo` | Zalo Desktop reader (via macOS Accessibility API, full local history) |
 
 ## Discovery (always do this first)
 
 The CLI is self-documenting. Do NOT rely on a memorized command list, query it live:
 
 ```bash
-life --help                  # 14 command groups
+life --help                  # 15 command groups
 life <group> --help          # actions in a group (e.g. life todo --help)
 life <group> <action> --help # flags for an action (e.g. life todo add --help)
 ```
@@ -87,6 +88,7 @@ life cal auth
 - `life todo list` shows pending only; add `--all` to include done/cancelled.
 - `life fb *` and `life tiktok *` need Playwright Chromium (`npx playwright install chromium`, looked up under `~/.cache/ms-playwright`). They use persistent profiles at `~/.claude/playwright-profiles/facebook` and `~/.claude/playwright-profiles/tiktok`. Close any Playwright MCP browser first, they share the profile.
 - `life tiktok *` also needs `yt-dlp` on `PATH`.
+- `life zalo *` reads Zalo Desktop (`Zalo.app`) via the macOS Accessibility API (`status`, `chats`, `search`, `open`, `read`); requires macOS Accessibility trust for your terminal/host app and compiles a cached helper into `~/.cache/red-life/` on first run.
 - `life places *` no longer needs Playwright.
 - `life mail send` reads the body from stdin when neither `--body` nor `--body-file` is given.
 - `life day` is the 5-second full overview: overdue + today + calendar + plan + journal + health.
