@@ -1,7 +1,7 @@
 ---
 name: stop-slop
 description: Draft, edit, or review English and Vietnamese prose to remove AI tells while preserving facts, uncertainty, and the author's voice. Use for "bỏ giọng AI", "viết cho tự nhiên", "stop-slop", prose rewrites, or editorial reviews. Includes phrase and structural checks, Vietnamese usage guidance, authorship and evidence boundaries, and a six-dimension review rubric. Not a style filter for code, formulas, or structured data.
-version: 0.6.3
+version: 0.6.4
 ---
 
 # stop-slop
@@ -33,9 +33,10 @@ For ghostwriting, technical explanations, or illustrated articles, read
 [references/authorship-and-evidence.md](references/authorship-and-evidence.md). It covers narrator
 identity, repeated plan narration, evidence caveats, bilingual terminology, and captions.
 
-When editing a specific author's prose, read
-[references/author-corrections.md](references/author-corrections.md) first. The author's own rewrites
-outrank every rule below: a sentence can pass all of them and still be one the author would never say.
+When editing a specific author's prose, first read their `author-corrections.md` if they keep one: in
+`docs/brand/` of the project, else in `~/.evo/brand/`. The author's own rewrites outrank every rule
+below: a sentence can pass all of them and still be one the author would never say. That file is
+private: never copy it into this skill or a public repo.
 
 ## Core rules
 
@@ -178,7 +179,7 @@ outrank every rule below: a sentence can pass all of them and still be one the a
 
 23. **Keep the reason and the joke when cutting.** When asked to be brief, keep the reason and the
     author's edge; the author's own short messages are often longer than the agent's clipped
-    commands (see `author-corrections.md`). A concrete twist at the end of a paragraph is fine when it
+    commands. A concrete twist at the end of a paragraph is fine when it
     carries a real object, number, or person; an abstract moral is not. Keep the author's real jokes;
     never add staged ones. Vietnamese sections 23 and 24.
 
@@ -300,7 +301,7 @@ overrides any score; inspect the whole draft for the same cause.
 
 ## Workflow
 
-**Drafting.** Read `author-corrections.md` first when writing for a specific author. Apply the core
+**Drafting.** Read the author's `author-corrections.md` first, if they keep one. Apply the core
 rules while writing. Do not write slop and then strip it. When a phrase is uncertain, search it (rule
 18) at the moment of doubt rather than shipping it and hoping the review pass catches it. The review
 pass only catches patterns already on a list. Write Vietnamese from notes, not from an English draft
@@ -324,7 +325,7 @@ a self-review that only greps the blacklist misses most of what the author later
 offending span, name the pattern, give the replacement. Explain any apparently similar construction
 kept for meaning or genre. Then score.
 
-**When the author corrects you.** Add the pair to `author-corrections.md` the same day. If the
+**When the author corrects you.** Add the pair to their own `author-corrections.md` the same day. If the
 correction is a new pattern, add it to the right reference file and, for Vietnamese, to the blacklist
 with a test case. When asked for skill
 improvements, distinguish existing rules from genuinely missing guidance and propose changes; do
