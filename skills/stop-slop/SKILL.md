@@ -1,7 +1,7 @@
 ---
 name: stop-slop
 description: Draft, edit, or review English and Vietnamese prose to remove AI tells while preserving facts, uncertainty, and the author's voice. Use for "bỏ giọng AI", "viết cho tự nhiên", "stop-slop", prose rewrites, or editorial reviews. Includes phrase and structural checks, Vietnamese usage guidance, authorship and evidence boundaries, and a six-dimension review rubric. Not a style filter for code, formulas, or structured data.
-version: 0.6.4
+version: 0.6.5
 ---
 
 # stop-slop
@@ -175,7 +175,8 @@ private: never copy it into this skill or a public repo.
 22. **Say each fact once, and do not narrate the figure.** The same fact in title, lede, body, caption,
     and alt text reads as padding. Text beside a figure says what the figure cannot: why, so what, what
     to notice. It does not retell what the figure already shows, and it does not point at it ("Read the
-    data line in Figure 2"). Vietnamese section 22.
+    data line in Figure 2"). The same goes for links, tables, and numbers: a heading over a list of links
+    does not add "with links to check". Vietnamese section 22.
 
 23. **Keep the reason and the joke when cutting.** When asked to be brief, keep the reason and the
     author's edge; the author's own short messages are often longer than the agent's clipped
@@ -210,6 +211,7 @@ Run this pass before delivering prose:
 - Any time, weekday, scene, or feeling with no source behind it? Delete or ask the author (rule 4).
 - Listed every title, heading, caption, alt text, slide title, and text inside images, and read each one? (rule 21)
 - Same fact in two places? Keep the one where the reader needs it (rule 22).
+- Any clause announcing what the reader already sees on the page ("with links to check", "có link để kiểm", "kèm số đo kiểm chứng")? Delete the clause, do not reword it (rule 22).
 - Trailing ", highlighting..." or ", cho thấy..." clause? Cut it or give its fact its own sentence.
 
 Vietnamese-specific (see [references/vietnamese-patterns.md](references/vietnamese-patterns.md) quick

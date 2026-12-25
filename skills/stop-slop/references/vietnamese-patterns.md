@@ -340,6 +340,7 @@ Trước khi ship prose tiếng Việt, chạy qua checklist:
 - [ ] Đã liệt kê riêng mọi title, heading, tiêu đề hình, chữ trong hình rồi đọc từng dòng chưa? (mục 21)
 - [ ] Heading có dấu hai chấm, nhịp đếm, phủ định, câu hỏi treo, tính từ tự khen? Title có dạng câu hỏi? -> gọi trơn nội dung (mục 21)
 - [ ] Đoạn cạnh hình có kể lại thứ hình đã cho thấy? -> nói điều hình không tự nói (mục 22)
+- [ ] Có vế báo trước thứ người đọc nhìn là thấy ("có link để kiểm", "kèm số đo kiểm chứng")? -> xoá vế đó (mục 22)
 - [ ] Câu kết có vật, số, người cụ thể không? Không thì đó là châm ngôn (mục 23)
 - [ ] Có cảnh đùa bịa? -> bỏ. Có chỗ đùa của tác giả? -> giữ (mục 24)
 
@@ -572,6 +573,12 @@ nói điều hình không tự nói được: vì sao xếp như vậy, dùng đ
 
 Cùng gốc là chỉ tay quá kỹ: "Đọc đường dữ liệu trên Figure 2", "nhìn cột thứ ba của bảng 1". Người đọc đang nhìn
 hình rồi. Nói thẳng điều cần thấy: "đường latency gãy ở 64 KB".
+
+Link, bảng, số đo cũng vậy. Tiêu đề "Vài việc tôi đã làm, có link để kiểm" đứng ngay trên một danh sách toàn link:
+vế sau báo cho người đọc thứ họ đang nhìn, lại ngầm khen bài mình đáng tin. Bỏ hẳn vế đó, còn "Vài việc tôi đã làm".
+Cùng khuôn: "phân tích kèm số đo kiểm chứng", "có nguồn đầy đủ", "danh sách đầy đủ nằm trong link". Thử xoá vế: người
+đọc không mất gì thì để nó xoá luôn, đừng viết lại cho hay hơn. Giữ khi câu nói điều người đọc chưa thấy được, như nguồn
+nào thiếu hay số nào chưa kiểm được.
 
 ## 23. Kết bài theo khuôn
 
