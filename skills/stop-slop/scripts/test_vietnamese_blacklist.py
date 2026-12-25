@@ -104,6 +104,11 @@ GROUP_CASES = {
     "Chỉ tay vào hình": (
         ["Đọc đường dữ liệu trên Figure 2", "nhìn cột thứ ba trong bảng 1"],
         ["Đường latency gãy ở 64 KB."]),
+    "Báo trước thứ người đọc đã thấy": (
+        ["## Vài việc tôi đã làm, có link để kiểm", "Phân tích cơ chế hệ thống kèm số đo kiểm chứng.",
+         "Tổng hợp các lỗi (kèm nguồn để đối chiếu)"],
+        ["## Vài việc tôi đã làm", "Mình chưa có nguồn để đối chiếu con số này.",
+         "Bảng dưới kèm số đo trên hai máy."]),
     "Kết bài theo khuôn": (
         ["mình muốn được cãi lại", "Nếu bạn đọc tới đây, cảm ơn bạn. Thật.", "Rồi mình tắt máy, đi pha trà."],
         ["Cảm ơn thầy Sơn đã dẫn đường cho đám nhỏ."]),

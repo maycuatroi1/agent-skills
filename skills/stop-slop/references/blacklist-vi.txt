@@ -355,6 +355,12 @@ chưa (chứng minh|phản ánh|đảm bảo)
 # --- Chỉ tay vào hình (vietnamese-patterns mục 22, bắt 18/10/2026) ---
 (đọc|nhìn|xem) (đường|cột|hàng|ô|vùng)[^.]{0,30}(trên|ở|trong) (figure|hình|bảng|fig)
 
+# --- Báo trước thứ người đọc đã thấy (vietnamese-patterns mục 22, bắt 26/12/2026) ---
+# "Vài việc tôi đã làm, có link để kiểm" -> "Vài việc tôi đã làm". Link nằm ngay dưới.
+# Đo 26/12/2026 trên 362 bài và trang của một blog sau khi sửa tiêu đề đó: 0 hit.
+[,(] ?(có|kèm|đủ) (cả |sẵn )?(link|liên kết|nguồn|dẫn chứng|bằng chứng|số liệu|số đo) (để |mà )?(kiểm|đối chiếu|tra)
+kèm (link|nguồn|dẫn chứng|bằng chứng|số liệu|số đo) (đã )?(kiểm chứng|đầy đủ|rõ ràng)
+
 # --- Kết bài theo khuôn (vietnamese-patterns mục 23, bắt 21/09/2026) ---
 muốn (được )?cãi lại
 nếu bạn (đã )?đọc (tới|đến) đây
