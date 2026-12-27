@@ -1,14 +1,14 @@
 ---
 name: life-cli
-description: Manage personal data with the red-life `life` CLI. Use for "life cli", "install life", "todo/công việc", "lịch/calendar", "kế hoạch/plan", "nhật ký/journal", "people/mối quan hệ", "places/địa điểm", "notes", "health/cân nặng", "daily overview", "gmail/mail", "facebook messages", "zalo", "tin nhắn zalo", "tiktok", "teach/lịch dạy".
-version: 0.2.3
+description: Manage personal data with the red-life `life` CLI. Use for "life cli", "install life", "todo/công việc", "lịch/calendar", "kế hoạch/plan", "nhật ký/journal", "people/mối quan hệ", "places/địa điểm", "notes", "health/cân nặng", "daily overview", "gmail/mail", "facebook messages", "zalo", "tin nhắn zalo", "fptchat", "tin nhắn fpt chat", "tiktok", "teach/lịch dạy".
+version: 0.2.4
 ---
 
 # life-cli
 
 Manage red-life centrally on https://agents.omelet.tech/p/red-life. Use the Hub UI and its life-cockpit / winwin tools first. The standalone web deployment is retired; do not deploy it or direct the user to it.
 
-`life` remains the backend/CLI utility backed by Firestore (the operational data store). Use it when a required operation is not exposed on Hub; this does not require a standalone web app. 15 command groups: todo, plan, journal, health, cal, mail, day, people, places, notes, drive, fb, tiktok, teach, zalo.
+`life` remains the backend/CLI utility backed by Firestore (the operational data store). Use it when a required operation is not exposed on Hub; this does not require a standalone web app. 16 command groups: todo, plan, journal, health, cal, mail, day, people, places, notes, drive, fb, tiktok, teach, zalo, fptchat.
 
 | Group | Purpose |
 | --- | --- |
@@ -26,14 +26,15 @@ Manage red-life centrally on https://agents.omelet.tech/p/red-life. Use the Hub 
 | `fb` | Facebook / Messenger reader & bulk sync (via Chrome CDP on existing session, Playwright fallback) |
 | `tiktok` | TikTok channel management (via Playwright + yt-dlp) |
 | `teach` | Teaching schedule, todos & calendar sync |
-| `zalo` | Zalo Desktop reader (via macOS Accessibility API, full local history) |
+| `zalo` | Zalo Desktop reader and incremental bulk sync (via macOS Accessibility API, full local history) |
+| `fptchat` | FPT Chat reader, sender, and incremental bulk sync (via Chrome CDP) |
 
 ## Discovery (always do this first)
 
 The CLI is self-documenting. Do NOT rely on a memorized command list, query it live:
 
 ```bash
-life --help                  # 15 command groups
+life --help                  # 16 command groups
 life <group> --help          # actions in a group (e.g. life todo --help)
 life <group> <action> --help # flags for an action (e.g. life todo add --help)
 ```
@@ -88,7 +89,8 @@ life cal auth
 - `life todo list` shows pending only; add `--all` to include done/cancelled.
 - `life fb *` attaches automatically to a running Google Chrome via CDP (`chrome://inspect/#remote-debugging` using `DevToolsActivePort`, or `--cdp http://127.0.0.1:9222` / `life fb login`), with Playwright persistent profile (`~/.claude/playwright-profiles/facebook`) as fallback. Supports `status`, `chats`, `search`, `read --since`, and bulk incremental `sync` (watermarks cached in `~/.cache/red-life/fb-sync/`).
 - `life tiktok *` needs Playwright Chromium (`npx playwright install chromium`, looked up under `~/.cache/ms-playwright`) using `~/.claude/playwright-profiles/tiktok`, plus `yt-dlp` on `PATH`. Close any Playwright MCP browser sharing that profile first.
-- `life zalo *` reads Zalo Desktop (`Zalo.app`) via the macOS Accessibility API (`status`, `chats`, `search`, `open`, `read`); requires macOS Accessibility trust for your terminal/host app and compiles a cached helper into `~/.cache/red-life/` on first run.
+- `life zalo *` reads Zalo Desktop (`Zalo.app`) via the macOS Accessibility API (`status`, `chats`, `search`, `open`, `read`, `sync`/`batch` with watermarks in `~/.cache/red-life/zalo-sync/` or `ZALO_SYNC_DIR`); requires macOS Accessibility trust for your terminal/host app and compiles a cached helper into `~/.cache/red-life/` on first run.
+- `life fptchat *` attaches to Chrome via CDP (`chrome://inspect/#remote-debugging`, or `--cdp` / `--chrome-dir`) with `status`, `chats`/`messages`, `search`, `read`, `sync`/`batch` (watermarks in `~/.cache/red-life/fptchat-sync/` or `FPTCHAT_SYNC_DIR`), and `send`. Set the host URL via `--base-url`, `FPTCHAT_BASE_URL`, or `~/.omelet.json` (`fpt_chat.base_url`).
 - `life places *` no longer needs Playwright.
 - `life mail send` reads the body from stdin when neither `--body` nor `--body-file` is given.
 - `life day` is the 5-second full overview: overdue + today + calendar + plan + journal + health.
